@@ -1,75 +1,80 @@
+import type { Metadata } from "next";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger";
+
+export const metadata: Metadata = {
+  title: "Omakase Menu",
+  description: "Experience our seasonal Edomae omakase progression, featuring pristine nigiri and seared Wagyu.",
+};
+
 export default function Menu() {
   return (
-    <div className="flex-1 bg-brand-wood flex flex-col pt-32 pb-24 px-6 min-h-screen">
-      <div className="max-w-2xl mx-auto w-full">
-        <div className="text-center mb-20">
-          <h1 className="text-4xl md:text-5xl font-serif text-brand-cream mb-6 tracking-widest">
-            THE OMAKASE
+    <div className="flex-1 bg-brand-black flex flex-col pt-32 pb-24 px-6 min-h-screen">
+      <div className="max-w-3xl mx-auto w-full text-center">
+        <FadeIn>
+          <h1 className="text-4xl md:text-5xl font-serif text-brand-cream mb-12 tracking-widest uppercase">
+            Omakase
           </h1>
-          <p className="text-brand-brass tracking-[0.2em] uppercase text-sm">
-            $185 per guest
+          <div className="w-[1px] h-16 bg-brand-brass/30 mx-auto mb-16"></div>
+        </FadeIn>
+        
+        <FadeIn delay={0.2}>
+          <p className="text-brand-cream/80 leading-loose text-lg font-light mb-20 max-w-2xl mx-auto">
+            At Kōgetsu, we believe in the singular moment. Every evening, we prepare a menu dictated entirely by the season, the day's catch, and the careful pacing of the omakase progression. There is no menu to peruse, only a journey to experience. Below is a sample of our progression.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="space-y-16">
-          <section>
-            <h2 className="text-xl font-serif text-brand-brass mb-6 border-b border-brand-brass/20 pb-4 tracking-widest">
-              ZENSAI
-            </h2>
-            <ul className="space-y-4 text-brand-cream/80 font-light">
-              <li>Seasonal small plates highlighting the arrival of the current season.</li>
+        <StaggerContainer className="space-y-16 font-serif text-brand-cream">
+          <StaggerItem>
+            <h2 className="text-2xl text-brand-brass mb-4 tracking-widest uppercase">Zensai</h2>
+            <p className="text-brand-cream/60 font-sans tracking-widest uppercase text-xs">2-3 Seasonal Small Plates</p>
+          </StaggerItem>
+
+          <StaggerItem>
+            <h2 className="text-2xl text-brand-brass mb-4 tracking-widest uppercase">Sunomono</h2>
+            <p className="text-brand-cream/60 font-sans tracking-widest uppercase text-xs">Vinegared Dishes</p>
+          </StaggerItem>
+
+          <StaggerItem>
+            <h2 className="text-2xl text-brand-brass mb-6 tracking-widest uppercase">Nigiri Progression</h2>
+            <p className="text-brand-cream/60 font-sans tracking-widest uppercase text-xs mb-8">8-10 Pieces</p>
+            <ul className="text-brand-cream/80 font-sans font-light leading-loose space-y-2">
+              <li>Hirame (Flounder)</li>
+              <li>Kinmedai (Golden Eye Snapper)</li>
+              <li>Shima Aji (Striped Jack)</li>
+              <li>Akami (Lean Tuna)</li>
+              <li>Chu-Toro (Medium Fatty Tuna)</li>
+              <li>O-Toro (Fatty Tuna)</li>
+              <li>Kohada (Gizzard Shad)</li>
+              <li>Kuruma Ebi (Tiger Prawn)</li>
+              <li>Uni (Sea Urchin)</li>
+              <li>Anago (Sea Eel)</li>
             </ul>
-          </section>
+          </StaggerItem>
 
-          <section>
-            <h2 className="text-xl font-serif text-brand-brass mb-6 border-b border-brand-brass/20 pb-4 tracking-widest">
-              SUNOMONO
-            </h2>
-            <ul className="space-y-4 text-brand-cream/80 font-light">
-              <li>Vinegared delicacies to cleanse and prepare the palate.</li>
-            </ul>
-          </section>
+          <StaggerItem>
+            <h2 className="text-2xl text-brand-brass mb-4 tracking-widest uppercase">Wagyu Course</h2>
+            <p className="text-brand-cream/60 font-sans tracking-widest uppercase text-xs">Seared A5 Wagyu Beef</p>
+          </StaggerItem>
 
-          <section>
-            <h2 className="text-xl font-serif text-brand-brass mb-6 border-b border-brand-brass/20 pb-4 tracking-widest">
-              NIGIRI
-            </h2>
-            <ul className="space-y-4 text-brand-cream/80 font-light">
-              <li>An 8 to 10 piece progression of seasonal fish, meticulously aged, cured, or served pristine, seasoned precisely by the chef.</li>
-            </ul>
-          </section>
+          <StaggerItem>
+            <h2 className="text-2xl text-brand-brass mb-4 tracking-widest uppercase">Soup</h2>
+            <p className="text-brand-cream/60 font-sans tracking-widest uppercase text-xs">Clear Broth</p>
+          </StaggerItem>
 
-          <section>
-            <h2 className="text-xl font-serif text-brand-brass mb-6 border-b border-brand-brass/20 pb-4 tracking-widest">
-              WAGYU
-            </h2>
-            <ul className="space-y-4 text-brand-cream/80 font-light">
-              <li>A single course of seared A5 Wagyu, complementing the sequence of the sea.</li>
-            </ul>
-          </section>
+          <StaggerItem>
+            <h2 className="text-2xl text-brand-brass mb-4 tracking-widest uppercase">Dessert</h2>
+            <p className="text-brand-cream/60 font-sans tracking-widest uppercase text-xs">Seasonal Item</p>
+          </StaggerItem>
+        </StaggerContainer>
 
-          <section>
-            <h2 className="text-xl font-serif text-brand-brass mb-6 border-b border-brand-brass/20 pb-4 tracking-widest">
-              SOUP
-            </h2>
-            <ul className="space-y-4 text-brand-cream/80 font-light">
-              <li>A traditional clear broth or rich miso to settle the meal.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 className="text-xl font-serif text-brand-brass mb-6 border-b border-brand-brass/20 pb-4 tracking-widest">
-              DESSERT
-            </h2>
-            <ul className="space-y-4 text-brand-cream/80 font-light">
-              <li>A final, seasonal sweet bite.</li>
-            </ul>
-          </section>
-        </div>
-
-        <div className="mt-20 text-center text-sm text-brand-cream/50 italic font-serif">
-          Please note that the menu shifts daily. We cannot accommodate dietary restrictions or aversions without 48 hours advance notice.
-        </div>
+        <FadeIn delay={0.4}>
+          <div className="mt-24 pt-12 border-t border-brand-brass/20">
+            <p className="text-brand-cream text-xl font-serif tracking-widest uppercase">
+              $185 <span className="text-brand-cream/60 text-sm font-sans">per guest</span>
+            </p>
+          </div>
+        </FadeIn>
       </div>
     </div>
   );

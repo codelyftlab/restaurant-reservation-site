@@ -17,8 +17,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Kōgetsu | Omakase",
-  description: "An eight-seat counter. One moon. No two nights the same.",
+  title: {
+    template: "%s | Kōgetsu Omakase",
+    default: "Kōgetsu | Seattle Omakase",
+  },
+  description: "An intimate eight-seat counter serving traditional Edomae omakase in Seattle. One moon. No two nights the same.",
+  keywords: ["omakase", "sushi", "Seattle", "fine dining", "Japanese restaurant", "edomae sushi", "Kogetsu"],
+  openGraph: {
+    title: "Kōgetsu | Seattle Omakase",
+    description: "An intimate eight-seat counter serving traditional Edomae omakase in Seattle. One moon. No two nights the same.",
+    url: "https://kogetsu.com",
+    siteName: "Kōgetsu",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kōgetsu | Seattle Omakase",
+    description: "An intimate eight-seat counter serving traditional Edomae omakase in Seattle.",
+  },
 };
 
 export default function RootLayout({
